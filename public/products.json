@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Wireless Keyboard", "category": "Electronics", "price": 49.99, "stock": 24, "description": "Slim low-profile keyboard with quiet keys and a 6 month battery." },
+  { "id": 2, "name": "Noise-Cancelling Headphones", "category": "Electronics", "price": 129, "stock": 8, "description": "Over-ear Bluetooth headphones with 30 hours of playback." },
+  { "id": 3, "name": "USB-C Hub 7-in-1", "category": "Accessories", "price": 39.5, "stock": 31, "description": "HDMI, SD card, USB-A and 100W pass-through charging in one hub." },
+  { "id": 4, "name": "Laptop Stand", "category": "Accessories", "price": 27.9, "stock": 4, "description": "Foldable aluminium stand with six height levels." },
+  { "id": 5, "name": "Ergonomic Office Chair", "category": "Office", "price": 219, "stock": 6, "description": "Breathable mesh back, adjustable lumbar support and armrests." },
+  { "id": 6, "name": "Standing Desk Frame", "category": "Office", "price": 349, "stock": 0, "description": "Dual-motor electric frame with four memory presets." },
+  { "id": 7, "name": "LED Desk Lamp", "category": "Home", "price": 34.99, "stock": 17, "description": "Dimmable lamp with three colour temperatures and a USB port." },
+  { "id": 8, "name": "Ceramic Mug Set", "category": "Home", "price": 22, "stock": 40, "description": "Set of four 350 ml stoneware mugs, dishwasher safe." },
+  { "id": 9, "name": "Portable SSD 1TB", "category": "Electronics", "price": 89.9, "stock": 12, "description": "Pocket-sized drive with read speeds up to 1050 MB/s." },
+  { "id": 10, "name": "XL Mouse Pad", "category": "Accessories", "price": 14.5, "stock": 55, "description": "Stitched edges and a non-slip rubber base, 90 x 40 cm." },
+  { "id": 11, "name": "Notebook Pack", "category": "Office", "price": 9.99, "stock": 120, "description": "Three A5 dotted notebooks with 120 gsm paper." },
+  { "id": 12, "name": "Air Purifier", "category": "Home", "price": 159, "stock": 3, "description": "HEPA filter for rooms up to 40 square metres, whisper-quiet mode." }
+]
