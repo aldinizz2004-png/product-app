@@ -10,15 +10,15 @@ interface FieldProps {
 
 export function Field({ id, label, error, hint, children }: FieldProps) {
   return (
-    <div className="field">
-      <div className="field-row">
-        <label htmlFor={id} className="label">{label}</label>
-        {hint !== undefined && <span className="hint">{hint}</span>}
+    <div className="mb-2">
+      <div className="d-flex align-items-baseline justify-content-between mb-1">
+        <label htmlFor={id} className="form-label small text-body-secondary mb-0">{label}</label>
+        {hint !== undefined && <span className="form-text mt-0 hint">{hint}</span>}
       </div>
       {children}
-      <p id={`${id}-error`} className="field-error" role="alert">
+      <div id={`${id}-error`} className="invalid-feedback d-block field-error" role="alert">
         {error}
-      </p>
+      </div>
     </div>
   );
 }

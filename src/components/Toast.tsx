@@ -16,11 +16,13 @@ export function Toast({ notice, onDismiss }: ToastProps) {
   }, [notice, onDismiss]);
 
   return (
-    <div className="toast-region" role="status" aria-live="polite">
+    <div className="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" role="status" aria-live="polite">
       {notice !== null && (
-        <div className="toast glass">
-          <span className="toast-dot" aria-hidden="true" />
-          {notice.text}
+        <div className="toast show glass rounded-pill align-items-center">
+          <div className="toast-body d-flex align-items-center gap-2 px-4">
+            <span className="toast-dot" aria-hidden="true" />
+            {notice.text}
+          </div>
         </div>
       )}
     </div>

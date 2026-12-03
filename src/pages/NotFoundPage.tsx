@@ -7,7 +7,7 @@ export function NotFoundPage() {
       title="404: page not found"
       text="The page you are looking for does not exist."
       action={
-        <Link to="/products" className="btn btn-primary">
+        <Link to="/products" className="btn btn-light rounded-pill px-4">
           Go to products
         </Link>
       }

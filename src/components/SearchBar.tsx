@@ -8,7 +8,7 @@ interface SearchBarProps {
 
 export function SearchBar({ value, onChange, inputRef }: SearchBarProps) {
   return (
-    <div className="search">
+    <div className="position-relative search">
       <svg className="search-icon" viewBox="0 0 20 20" aria-hidden="true">
         <circle cx="9" cy="9" r="5.5" />
         <path d="M13.5 13.5 17 17" />
@@ -16,7 +16,7 @@ export function SearchBar({ value, onChange, inputRef }: SearchBarProps) {
       <input
         ref={inputRef}
         type="search"
-        className="input search-input"
+        className="form-control rounded-pill search-input"
         placeholder="Search products"
         aria-label="Search products"
         value={value}
