@@ -22,7 +22,7 @@ export function ConfirmDialog({ open, title, message, confirmLabel, onConfirm, o
   return (
     <dialog
       ref={dialogRef}
-      className="dialog glass"
+      className="dialog glass rounded-4 border-0 p-0 text-body"
       aria-labelledby="confirm-title"
       onCancel={(event) => {
         event.preventDefault();
@@ -32,14 +32,14 @@ export function ConfirmDialog({ open, title, message, confirmLabel, onConfirm, o
         if (event.target === event.currentTarget) onCancel();
       }}
     >
-      <div className="dialog-body">
-        <h2 id="confirm-title" className="dialog-title">{title}</h2>
-        <p className="dialog-text">{message}</p>
-        <div className="dialog-actions">
-          <button type="button" className="btn btn-soft" onClick={onCancel}>
+      <div className="modal-body p-4">
+        <h2 id="confirm-title" className="h5 mb-2">{title}</h2>
+        <p className="text-body-secondary mb-4 dialog-text">{message}</p>
+        <div className="d-flex justify-content-end gap-2">
+          <button type="button" className="btn btn-outline-light rounded-pill px-3" onClick={onCancel}>
             Cancel
           </button>
-          <button type="button" className="btn btn-danger-solid" onClick={onConfirm}>
+          <button type="button" className="btn btn-danger rounded-pill px-3" onClick={onConfirm}>
             {confirmLabel}
           </button>
         </div>

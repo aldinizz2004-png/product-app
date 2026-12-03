@@ -58,34 +58,50 @@ export function ProductsPage({ products, status, error, onRetry, onDelete, onRes
 
   return (
     <>
-      <div className="page-head">
-        <div>
-          <h1 className="page-title">Products</h1>
-          <p className="page-sub">Search, filter and manage your inventory.</p>
-        </div>
+      <div className="mb-4">
+        <h1 className="h2 mb-1 page-title">Products</h1>
+        <p className="text-body-secondary mb-0">Search, filter and manage your inventory.</p>
       </div>
 
       <StatusGate status={status} error={error} onRetry={onRetry}>
-        <dl className="stats">
-          <div className="stat glass">
-            <dt>Products</dt>
-            <dd data-testid="stat-count">{summary.count}</dd>
+        <dl className="row g-3 mb-3">
+          <div className="col-12 col-md-4">
+            <div className="card glass stat h-100">
+              <div className="card-body">
+                <dt className="small text-body-secondary fw-normal">Products</dt>
+                <dd className="fs-3 mb-0" data-testid="stat-count">{summary.count}</dd>
+              </div>
+            </div>
           </div>
-          <div className="stat glass">
-            <dt>Units in stock</dt>
-            <dd>{formatNumber(summary.units)}</dd>
+          <div className="col-12 col-md-4">
+            <div className="card glass stat h-100">
+              <div className="card-body">
+                <dt className="small text-body-secondary fw-normal">Units in stock</dt>
+                <dd className="fs-3 mb-0">{formatNumber(summary.units)}</dd>
+              </div>
+            </div>
           </div>
-          <div className="stat glass">
-            <dt>Inventory value</dt>
-            <dd>{formatPrice(summary.value)}</dd>
+          <div className="col-12 col-md-4">
+            <div className="card glass stat h-100">
+              <div className="card-body">
+                <dt className="small text-body-secondary fw-normal">Inventory value</dt>
+                <dd className="fs-3 mb-0">{formatPrice(summary.value)}</dd>
+              </div>
+            </div>
           </div>
         </dl>
 
-        <section className="toolbar glass" aria-label="Search and filters">
-          <SearchBar value={search} onChange={setSearch} inputRef={searchRef} />
-          <CategoryFilter value={category} onChange={setCategory} />
+        <section className="card glass" aria-label="Search and filters">
+          <div className="card-body p-2 p-md-3 row g-2 align-items-center mx-0">
+          <div className="col-12 col-lg">
+            <SearchBar value={search} onChange={setSearch} inputRef={searchRef} />
+          </div>
+          <div className="col-12 col-lg-auto">
+            <CategoryFilter value={category} onChange={setCategory} />
+          </div>
+          <div className="col-12 col-lg-auto">
           <select
-            className="input sort"
+            className="form-select rounded-pill sort"
             aria-label="Sort products"
             value={sort}
             onChange={(event: ChangeEvent<HTMLSelectElement>) => {
@@ -98,9 +114,11 @@ export function ProductsPage({ products, status, error, onRetry, onDelete, onRes
               </option>
             ))}
           </select>
+          </div>
+          </div>
         </section>
 
-        <p className="result-count" aria-live="polite">
+        <p className="small text-body-secondary mt-3 mb-3 px-2 result-count" aria-live="polite">
           Showing {visible.length} of {products.length}
         </p>
 
@@ -109,7 +127,7 @@ export function ProductsPage({ products, status, error, onRetry, onDelete, onRes
             title="No products yet"
             text="Add your first product to get started."
             action={
-              <Link to="/products/new" className="btn btn-primary">
+              <Link to="/products/new" className="btn btn-light rounded-pill px-4">
                 Add product
               </Link>
             }
@@ -119,23 +137,23 @@ export function ProductsPage({ products, status, error, onRetry, onDelete, onRes
             title="No matching products"
             text="Try a different search or category."
             action={
-              <button type="button" className="btn btn-soft" onClick={clearFilters}>
+              <button type="button" className="btn btn-outline-light rounded-pill px-4" onClick={clearFilters}>
                 Clear filters
               </button>
             }
           />
         ) : (
-          <ul className="product-grid">
+          <ul className="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mb-0 product-grid">
             {visible.map((product) => (
-              <li key={product.id}>
+              <li key={product.id} className="col">
                 <ProductCard product={product} onDelete={setPendingDelete} />
               </li>
             ))}
           </ul>
         )}
 
-        <div className="page-foot">
-          <button type="button" className="link-btn" onClick={onReset}>
+        <div className="d-flex justify-content-center mt-5">
+          <button type="button" className="btn btn-link btn-sm text-body-tertiary link-btn" onClick={onReset}>
             Reset demo data
           </button>
         </div>

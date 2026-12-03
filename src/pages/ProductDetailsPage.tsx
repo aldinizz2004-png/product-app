@@ -33,58 +33,64 @@ export function ProductDetailsPage({ products, status, error, onRetry, onDelete 
           title="Product not found"
           text="This product does not exist or was deleted."
           action={
-            <Link to="/products" className="btn btn-primary">
+            <Link to="/products" className="btn btn-light rounded-pill px-4">
               Back to products
             </Link>
           }
         />
       ) : (
         <>
-          <Link to="/products" className="back-link">
+          <Link to="/products" className="d-inline-block mb-3 text-body-secondary back-link">
             Back to products
           </Link>
-          <div className="details" data-category={product.category}>
-            <GlassPanel className="details-main">
-              <span className="tile tile-lg" aria-hidden="true">
+          <div className="row g-3 align-items-start details" data-category={product.category}>
+            <div className="col-lg-7">
+            <GlassPanel>
+              <span className="tile tile-lg mb-3" aria-hidden="true">
                 {product.name.charAt(0).toUpperCase()}
               </span>
-              <span className="chip">{product.category}</span>
-              <h1 className="details-title">{product.name}</h1>
-              <p className="details-text">
+              <div>
+                <span className="badge rounded-pill text-bg-secondary fw-normal">{product.category}</span>
+              </div>
+              <h1 className="h2 mt-3 details-title">{product.name}</h1>
+              <p className="text-body-secondary details-text">
                 {product.description === '' ? 'No description yet.' : product.description}
               </p>
-              <div className="details-actions">
-                <Link to={`/products/${product.id}/edit`} className="btn btn-primary">
+              <div className="d-flex gap-2 mt-4 details-actions">
+                <Link to={`/products/${product.id}/edit`} className="btn btn-light rounded-pill px-4">
                   Edit product
                 </Link>
-                <button type="button" className="btn btn-danger" onClick={() => setConfirming(true)}>
+                <button type="button" className="btn btn-outline-danger rounded-pill px-4" onClick={() => setConfirming(true)}>
                   Delete
                 </button>
               </div>
             </GlassPanel>
+            </div>
 
+            <div className="col-lg-5">
             <GlassPanel title="Details">
-              <dl className="facts">
-                <div className="fact">
+              <dl className="mb-0 facts">
+                <div className="d-flex align-items-center justify-content-between py-3 border-bottom border-secondary-subtle fact">
                   <dt>Price</dt>
                   <dd>{formatPrice(product.price)}</dd>
                 </div>
-                <div className="fact">
+                <div className="d-flex align-items-center justify-content-between py-3 border-bottom border-secondary-subtle fact">
                   <dt>Stock</dt>
                   <dd>
                     <StockBadge stock={product.stock} />
                   </dd>
                 </div>
-                <div className="fact">
+                <div className="d-flex align-items-center justify-content-between py-3 border-bottom border-secondary-subtle fact">
                   <dt>Stock value</dt>
                   <dd>{formatPrice(product.price * product.stock)}</dd>
                 </div>
-                <div className="fact">
+                <div className="d-flex align-items-center justify-content-between py-3 border-bottom border-secondary-subtle fact">
                   <dt>Product ID</dt>
                   <dd>#{product.id}</dd>
                 </div>
               </dl>
             </GlassPanel>
+            </div>
           </div>
 
           <ConfirmDialog

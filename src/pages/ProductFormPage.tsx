@@ -33,13 +33,11 @@ export function ProductFormPage({ mode, products, status, error, onRetry, onAdd,
 
   return (
     <>
-      <div className="page-head">
-        <div>
-          <h1 className="page-title">{editing ? 'Edit product' : 'Add product'}</h1>
-          <p className="page-sub">
-            {editing ? 'Update the details and save your changes.' : 'Fill in the details of the new product.'}
-          </p>
-        </div>
+      <div className="mb-4">
+        <h1 className="h2 mb-1 page-title">{editing ? 'Edit product' : 'Add product'}</h1>
+        <p className="text-body-secondary mb-0">
+          {editing ? 'Update the details and save your changes.' : 'Fill in the details of the new product.'}
+        </p>
       </div>
 
       <StatusGate status={status} error={error} onRetry={onRetry}>
@@ -48,7 +46,7 @@ export function ProductFormPage({ mode, products, status, error, onRetry, onAdd,
             title="Product not found"
             text="This product does not exist or was deleted."
             action={
-              <Link to="/products" className="btn btn-primary">
+              <Link to="/products" className="btn btn-light rounded-pill px-4">
                 Back to products
               </Link>
             }

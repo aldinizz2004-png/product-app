@@ -63,13 +63,13 @@ export function ProductForm({ initial, submitLabel, onSubmit, onCancel }: Produc
   const invalid = (field: FieldName): true | undefined => (errors[field] ? true : undefined);
 
   return (
-    <form className="form" onSubmit={handleSubmit} noValidate>
+    <form onSubmit={handleSubmit} noValidate>
       <Field id="name" label="Name" error={errors.name}>
         <input
           ref={nameRef}
           id="name"
           name="name"
-          className="input"
+          className={`form-control${errors.name ? ' is-invalid' : ''}`}
           autoComplete="off"
           value={draft.name}
           aria-invalid={invalid('name')}
@@ -78,12 +78,13 @@ export function ProductForm({ initial, submitLabel, onSubmit, onCancel }: Produc
         />
       </Field>
 
-      <div className="form-grid">
-        <Field id="category" label="Category">
+      <div className="row g-3">
+        <div className="col-md-4">
+          <Field id="category" label="Category">
           <select
             id="category"
             name="category"
-            className="input"
+            className="form-select"
             value={draft.category}
             onChange={(event: ChangeEvent<HTMLSelectElement>) => {
               if (isCategory(event.target.value)) setCategory(event.target.value);
@@ -96,12 +97,14 @@ export function ProductForm({ initial, submitLabel, onSubmit, onCancel }: Produc
             ))}
           </select>
         </Field>
+        </div>
 
-        <Field id="price" label="Price (USD)" error={errors.price}>
+        <div className="col-md-4">
+          <Field id="price" label="Price (USD)" error={errors.price}>
           <input
             id="price"
             name="price"
-            className="input"
+            className={`form-control${errors.price ? ' is-invalid' : ''}`}
             inputMode="decimal"
             autoComplete="off"
             value={draft.price}
@@ -110,12 +113,14 @@ export function ProductForm({ initial, submitLabel, onSubmit, onCancel }: Produc
             onChange={(event: ChangeEvent<HTMLInputElement>) => setText('price', event.target.value)}
           />
         </Field>
+        </div>
 
-        <Field id="stock" label="Stock" error={errors.stock}>
+        <div className="col-md-4">
+          <Field id="stock" label="Stock" error={errors.stock}>
           <input
             id="stock"
             name="stock"
-            className="input"
+            className={`form-control${errors.stock ? ' is-invalid' : ''}`}
             inputMode="numeric"
             autoComplete="off"
             value={draft.stock}
@@ -124,6 +129,7 @@ export function ProductForm({ initial, submitLabel, onSubmit, onCancel }: Produc
             onChange={(event: ChangeEvent<HTMLInputElement>) => setText('stock', event.target.value)}
           />
         </Field>
+        </div>
       </div>
 
       <Field
@@ -135,7 +141,7 @@ export function ProductForm({ initial, submitLabel, onSubmit, onCancel }: Produc
         <textarea
           id="description"
           name="description"
-          className="input"
+          className={`form-control${errors.description ? ' is-invalid' : ''}`}
           rows={5}
           value={draft.description}
           aria-invalid={invalid('description')}
@@ -144,14 +150,14 @@ export function ProductForm({ initial, submitLabel, onSubmit, onCancel }: Produc
         />
       </Field>
 
-      <div className="form-actions">
-        <button type="button" className="btn btn-soft" onClick={onCancel}>
+      <div className="d-flex flex-wrap justify-content-end gap-2 mt-3">
+        <button type="button" className="btn btn-outline-light rounded-pill px-4" onClick={onCancel}>
           Cancel
         </button>
-        <button type="button" className="btn btn-soft" onClick={handleReset}>
+        <button type="button" className="btn btn-outline-light rounded-pill px-4" onClick={handleReset}>
           Reset
         </button>
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-light rounded-pill px-4">
           {submitLabel}
         </button>
       </div>

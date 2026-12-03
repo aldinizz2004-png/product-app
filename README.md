@@ -1,6 +1,6 @@
 # Product Management App
 
-A multi-page product catalog built with React 19, React Router, Vite and TypeScript (strict mode). It was built for Week 4 (Days 3 to 5) of the ProGineer frontend training.
+A multi-page product catalog built with React 19, React Router, Bootstrap 5, Vite and TypeScript (strict mode). It was built for Week 4 (Days 3 to 5) of the ProGineer frontend training and covers Task 2, the React application.
 
 You can list, search, filter and sort products, open a details page, and add, edit or delete products. Data is loaded from a JSON file on first start and then kept in `localStorage`, so changes survive a reload.
 
@@ -70,6 +70,26 @@ public/products.json       Seed data
 | Price | Greater than 0 and at most 1,000,000 |
 | Stock | Whole number from 0 to 100,000 |
 | Description | Optional, up to 300 characters |
+
+## Bootstrap 5
+
+Bootstrap is installed from npm and its stylesheet is imported in `src/main.tsx`. The UI uses its grid (`container`, `row`, `col-*`), `navbar`, `card`, `btn`, `badge`, `alert`, `toast`, `spinner-border`, form classes (`form-control`, `form-select`, `is-invalid`) and utility classes. The dark theme is switched on with `data-bs-theme="dark"` in `index.html`.
+
+`src/styles.css` adds the glass look on top: background, blurred panels and a few Bootstrap variable overrides. Only the Bootstrap CSS is used, no Bootstrap JavaScript. The delete confirmation uses the native `dialog` element.
+
+## Task 2 requirements
+
+| Requirement | Where |
+| --- | --- |
+| React with TypeScript | Whole project, strict mode |
+| Reusable components | `src/components/` |
+| Props and state | Typed props, `useState`, state lifted into `App` |
+| React Hooks | `useState`, `useEffect`, `useRef`, `useMemo`, `useCallback`, custom `useProducts` |
+| React Router | Nested routes, params, redirect, 404 |
+| Forms and validation | `ProductForm` with per-field errors |
+| Fetch API | Seed data loaded from `public/products.json` |
+| Loading, success, empty and error states | Spinner, toast after changes, empty-list and not-found cards, error alert with retry |
+| Bootstrap 5 for UI | See the section above |
 
 ## Notes
 

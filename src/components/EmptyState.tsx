@@ -8,10 +8,12 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, text, action }: EmptyStateProps) {
   return (
-    <div className="empty glass">
-      <h2 className="empty-title">{title}</h2>
-      <p className="empty-text">{text}</p>
-      {action}
+    <div className="card glass text-center empty">
+      <div className="card-body py-5 d-flex flex-column align-items-center gap-2">
+        <h2 className="h5 mb-0">{title}</h2>
+        <p className="text-body-secondary mb-2">{text}</p>
+        {action}
+      </div>
     </div>
   );
 }

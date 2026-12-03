@@ -8,16 +8,16 @@ interface GlassPanelProps {
 }
 
 export function GlassPanel({ title, actions, className, children }: GlassPanelProps) {
-  const classes = className ? `panel glass ${className}` : 'panel glass';
+  const classes = className ? `card glass ${className}` : 'card glass';
   return (
     <section className={classes}>
       {title !== undefined && (
-        <header className="panel-head">
-          <h2 className="panel-title">{title}</h2>
+        <header className="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-3 px-4">
+          <h2 className="h6 text-body-secondary mb-0">{title}</h2>
           {actions}
         </header>
       )}
-      <div className="panel-body">{children}</div>
+      <div className="card-body p-4">{children}</div>
     </section>
   );
 }
